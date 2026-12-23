@@ -1,0 +1,14 @@
+JavaScript syntax check (Node v24.24.0)
+PASS cypress.config.js
+PASS cypress/e2e/task1/form.cy.js
+PASS cypress/e2e/task1/login.cy.js
+PASS cypress/e2e/task1/navigation.cy.js
+PASS cypress/e2e/task2/aliases.cy.js
+PASS cypress/e2e/task2/assertions.cy.js
+PASS cypress/e2e/task2/bonus.cy.js
+PASS cypress/e2e/task2/custom-command.cy.js
+PASS cypress/support/commands.js
+PASS cypress/support/e2e.js
+Spec count: 7
+Test count: 14
+Live browser check: empty form submit displayed 'Epic sadface: Username is required'.

@@ -1,0 +1,397 @@
+
+Thanks for using JUnit! Support its development at https://junit.org/sponsoring
+
+
+@smoke
+Scenario: Add one item             # features/cart.feature:5
+  Given an empty cart
+  When the customer adds 1 "Pen"
+  Then the cart contains 1 "Pen"
+  And the subtotal is 2.00 dollars
+
+@smoke
+Scenario: Add the same item twice     # features/cart.feature:12
+  Given an empty cart
+  When the customer adds 2 "Notebook"
+  And the customer adds 3 "Notebook"
+  Then the cart contains 5 "Notebook"
+  And the subtotal is 25.00 dollars
+
+@regression
+Scenario: Remove an item                   # features/cart.feature:20
+  Given an empty cart
+  When the customer adds 1 "Backpack"
+  And the customer adds 2 "Pen"
+  And the customer removes "Backpack"
+  Then the cart contains 2 "Pen"
+  But the cart does not contain "Backpack"
+  And the subtotal is 4.00 dollars
+
+@smoke
+Scenario: Empty cart total # features/cart.feature:30
+  Given an empty cart
+  Then the total is $0.00
+
+@regression
+Scenario: Calculate mixed item subtotal # features/cart.feature:35
+  Given an empty cart
+  When the customer adds 1 "Backpack"
+  And the customer adds 2 "Notebook"
+  Then the subtotal is 50.00 dollars
+  And the cart contains 2 "Notebook"
+
+@regression
+Scenario: Charge shipping below 50 dollars # features/cart.feature:43
+  Given an empty cart
+  When the customer adds 1 "Backpack"
+  Then the shipping is $5.00
+  And the total is $45.00
+
+@smoke
+Scenario: Free shipping from 50 dollars # features/cart.feature:50
+  Given an empty cart
+  When the customer adds 1 "Headphones"
+  Then the shipping is $0.00
+  And the total is $60.00
+
+Undefined scenarios:
+classpath:features/cart.feature:5 # Add one item
+classpath:features/cart.feature:12 # Add the same item twice
+classpath:features/cart.feature:20 # Remove an item
+classpath:features/cart.feature:30 # Empty cart total
+classpath:features/cart.feature:35 # Calculate mixed item subtotal
+classpath:features/cart.feature:43 # Charge shipping below 50 dollars
+classpath:features/cart.feature:50 # Free shipping from 50 dollars
+
+7 Scenarios (7 undefined)
+31 Steps (24 skipped, 7 undefined)
+0m0.369s
+
+
+You can implement missing steps with the snippets below:
+
+@Given("an empty cart")
+public void anEmptyCart() {
+    // Write code here that turns the phrase above into concrete actions
+    throw new io.cucumber.java.PendingException();
+}
+
+@When("the customer adds {int} {string}")
+public void theCustomerAdds(Integer int1, String string) {
+    // Write code here that turns the phrase above into concrete actions
+    throw new io.cucumber.java.PendingException();
+}
+
+@Then("the cart contains {int} {string}")
+public void theCartContains(Integer int1, String string) {
+    // Write code here that turns the phrase above into concrete actions
+    throw new io.cucumber.java.PendingException();
+}
+
+@Then("the subtotal is {double} dollars")
+public void theSubtotalIsDollars(Double double1) {
+    // Write code here that turns the phrase above into concrete actions
+    throw new io.cucumber.java.PendingException();
+}
+
+@When("the customer removes {string}")
+public void theCustomerRemoves(String string) {
+    // Write code here that turns the phrase above into concrete actions
+    throw new io.cucumber.java.PendingException();
+}
+
+@Then("the cart does not contain {string}")
+public void theCartDoesNotContain(String string) {
+    // Write code here that turns the phrase above into concrete actions
+    throw new io.cucumber.java.PendingException();
+}
+
+@Then("the total is ${double}")
+public void theTotalIs$(Double double1) {
+    // Write code here that turns the phrase above into concrete actions
+    throw new io.cucumber.java.PendingException();
+}
+
+@Then("the shipping is ${double}")
+public void theShippingIs$(Double double1) {
+    // Write code here that turns the phrase above into concrete actions
+    throw new io.cucumber.java.PendingException();
+}
+
+
+
+Failures (7):
+  JUnit Platform Suite:RunCucumberTest:Cucumber:Shopping cart:Add one item
+    ClasspathResourceSource [classpathResourceName = 'features/cart.feature', filePosition = FilePosition [line = 5, column = 3]]
+    => io.cucumber.junit.platform.engine.UndefinedStepException: The step 'an empty cart' and 3 other step(s) are undefined.
+You can implement these steps using the snippet(s) below:
+
+@Given("an empty cart")
+public void anEmptyCart() {
+    // Write code here that turns the phrase above into concrete actions
+    throw new io.cucumber.java.PendingException();
+}
+@When("the customer adds {int} {string}")
+public void theCustomerAdds(Integer int1, String string) {
+    // Write code here that turns the phrase above into concrete actions
+    throw new io.cucumber.java.PendingException();
+}
+@Then("the cart contains {int} {string}")
+public void theCartContains(Integer int1, String string) {
+    // Write code here that turns the phrase above into concrete actions
+    throw new io.cucumber.java.PendingException();
+}
+@Then("the subtotal is {double} dollars")
+public void theSubtotalIsDollars(Double double1) {
+    // Write code here that turns the phrase above into concrete actions
+    throw new io.cucumber.java.PendingException();
+}
+
+       io.cucumber.core.runtime.TestCaseResultObserver.assertTestCasePassed(TestCaseResultObserver.java:69)
+       io.cucumber.junit.platform.engine.TestCaseResultObserver.assertTestCasePassed(TestCaseResultObserver.java:22)
+       io.cucumber.junit.platform.engine.CucumberEngineExecutionContext.lambda$runTestCase$4(CucumberEngineExecutionContext.java:116)
+       io.cucumber.core.runtime.CucumberExecutionContext.lambda$runTestCase$5(CucumberExecutionContext.java:136)
+       io.cucumber.core.runtime.RethrowingThrowableCollector.executeAndThrow(RethrowingThrowableCollector.java:23)
+       io.cucumber.core.runtime.CucumberExecutionContext.runTestCase(CucumberExecutionContext.java:136)
+       io.cucumber.junit.platform.engine.CucumberEngineExecutionContext.runTestCase(CucumberEngineExecutionContext.java:111)
+       io.cucumber.junit.platform.engine.NodeDescriptor$PickleDescriptor.execute(NodeDescriptor.java:168)
+       io.cucumber.junit.platform.engine.NodeDescriptor$PickleDescriptor.execute(NodeDescriptor.java:90)
+       java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+       [...]
+  JUnit Platform Suite:RunCucumberTest:Cucumber:Shopping cart:Add the same item twice
+    ClasspathResourceSource [classpathResourceName = 'features/cart.feature', filePosition = FilePosition [line = 12, column = 3]]
+    => io.cucumber.junit.platform.engine.UndefinedStepException: The step 'an empty cart' and 4 other step(s) are undefined.
+You can implement these steps using the snippet(s) below:
+
+@Given("an empty cart")
+public void anEmptyCart() {
+    // Write code here that turns the phrase above into concrete actions
+    throw new io.cucumber.java.PendingException();
+}
+@When("the customer adds {int} {string}")
+public void theCustomerAdds(Integer int1, String string) {
+    // Write code here that turns the phrase above into concrete actions
+    throw new io.cucumber.java.PendingException();
+}
+@Then("the cart contains {int} {string}")
+public void theCartContains(Integer int1, String string) {
+    // Write code here that turns the phrase above into concrete actions
+    throw new io.cucumber.java.PendingException();
+}
+@Then("the subtotal is {double} dollars")
+public void theSubtotalIsDollars(Double double1) {
+    // Write code here that turns the phrase above into concrete actions
+    throw new io.cucumber.java.PendingException();
+}
+
+       io.cucumber.core.runtime.TestCaseResultObserver.assertTestCasePassed(TestCaseResultObserver.java:69)
+       io.cucumber.junit.platform.engine.TestCaseResultObserver.assertTestCasePassed(TestCaseResultObserver.java:22)
+       io.cucumber.junit.platform.engine.CucumberEngineExecutionContext.lambda$runTestCase$4(CucumberEngineExecutionContext.java:116)
+       io.cucumber.core.runtime.CucumberExecutionContext.lambda$runTestCase$5(CucumberExecutionContext.java:136)
+       io.cucumber.core.runtime.RethrowingThrowableCollector.executeAndThrow(RethrowingThrowableCollector.java:23)
+       io.cucumber.core.runtime.CucumberExecutionContext.runTestCase(CucumberExecutionContext.java:136)
+       io.cucumber.junit.platform.engine.CucumberEngineExecutionContext.runTestCase(CucumberEngineExecutionContext.java:111)
+       io.cucumber.junit.platform.engine.NodeDescriptor$PickleDescriptor.execute(NodeDescriptor.java:168)
+       io.cucumber.junit.platform.engine.NodeDescriptor$PickleDescriptor.execute(NodeDescriptor.java:90)
+       java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+       [...]
+  JUnit Platform Suite:RunCucumberTest:Cucumber:Shopping cart:Remove an item
+    ClasspathResourceSource [classpathResourceName = 'features/cart.feature', filePosition = FilePosition [line = 20, column = 3]]
+    => io.cucumber.junit.platform.engine.UndefinedStepException: The step 'an empty cart' and 6 other step(s) are undefined.
+You can implement these steps using the snippet(s) below:
+
+@Given("an empty cart")
+public void anEmptyCart() {
+    // Write code here that turns the phrase above into concrete actions
+    throw new io.cucumber.java.PendingException();
+}
+@When("the customer adds {int} {string}")
+public void theCustomerAdds(Integer int1, String string) {
+    // Write code here that turns the phrase above into concrete actions
+    throw new io.cucumber.java.PendingException();
+}
+@When("the customer removes {string}")
+public void theCustomerRemoves(String string) {
+    // Write code here that turns the phrase above into concrete actions
+    throw new io.cucumber.java.PendingException();
+}
+@Then("the cart contains {int} {string}")
+public void theCartContains(Integer int1, String string) {
+    // Write code here that turns the phrase above into concrete actions
+    throw new io.cucumber.java.PendingException();
+}
+@Then("the cart does not contain {string}")
+public void theCartDoesNotContain(String string) {
+    // Write code here that turns the phrase above into concrete actions
+    throw new io.cucumber.java.PendingException();
+}
+@Then("the subtotal is {double} dollars")
+public void theSubtotalIsDollars(Double double1) {
+    // Write code here that turns the phrase above into concrete actions
+    throw new io.cucumber.java.PendingException();
+}
+
+       io.cucumber.core.runtime.TestCaseResultObserver.assertTestCasePassed(TestCaseResultObserver.java:69)
+       io.cucumber.junit.platform.engine.TestCaseResultObserver.assertTestCasePassed(TestCaseResultObserver.java:22)
+       io.cucumber.junit.platform.engine.CucumberEngineExecutionContext.lambda$runTestCase$4(CucumberEngineExecutionContext.java:116)
+       io.cucumber.core.runtime.CucumberExecutionContext.lambda$runTestCase$5(CucumberExecutionContext.java:136)
+       io.cucumber.core.runtime.RethrowingThrowableCollector.executeAndThrow(RethrowingThrowableCollector.java:23)
+       io.cucumber.core.runtime.CucumberExecutionContext.runTestCase(CucumberExecutionContext.java:136)
+       io.cucumber.junit.platform.engine.CucumberEngineExecutionContext.runTestCase(CucumberEngineExecutionContext.java:111)
+       io.cucumber.junit.platform.engine.NodeDescriptor$PickleDescriptor.execute(NodeDescriptor.java:168)
+       io.cucumber.junit.platform.engine.NodeDescriptor$PickleDescriptor.execute(NodeDescriptor.java:90)
+       java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+       [...]
+  JUnit Platform Suite:RunCucumberTest:Cucumber:Shopping cart:Empty cart total
+    ClasspathResourceSource [classpathResourceName = 'features/cart.feature', filePosition = FilePosition [line = 30, column = 3]]
+    => io.cucumber.junit.platform.engine.UndefinedStepException: The step 'an empty cart' and 1 other step(s) are undefined.
+You can implement these steps using the snippet(s) below:
+
+@Given("an empty cart")
+public void anEmptyCart() {
+    // Write code here that turns the phrase above into concrete actions
+    throw new io.cucumber.java.PendingException();
+}
+@Then("the total is ${double}")
+public void theTotalIs$(Double double1) {
+    // Write code here that turns the phrase above into concrete actions
+    throw new io.cucumber.java.PendingException();
+}
+
+       io.cucumber.core.runtime.TestCaseResultObserver.assertTestCasePassed(TestCaseResultObserver.java:69)
+       io.cucumber.junit.platform.engine.TestCaseResultObserver.assertTestCasePassed(TestCaseResultObserver.java:22)
+       io.cucumber.junit.platform.engine.CucumberEngineExecutionContext.lambda$runTestCase$4(CucumberEngineExecutionContext.java:116)
+       io.cucumber.core.runtime.CucumberExecutionContext.lambda$runTestCase$5(CucumberExecutionContext.java:136)
+       io.cucumber.core.runtime.RethrowingThrowableCollector.executeAndThrow(RethrowingThrowableCollector.java:23)
+       io.cucumber.core.runtime.CucumberExecutionContext.runTestCase(CucumberExecutionContext.java:136)
+       io.cucumber.junit.platform.engine.CucumberEngineExecutionContext.runTestCase(CucumberEngineExecutionContext.java:111)
+       io.cucumber.junit.platform.engine.NodeDescriptor$PickleDescriptor.execute(NodeDescriptor.java:168)
+       io.cucumber.junit.platform.engine.NodeDescriptor$PickleDescriptor.execute(NodeDescriptor.java:90)
+       java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+       [...]
+  JUnit Platform Suite:RunCucumberTest:Cucumber:Shopping cart:Calculate mixed item subtotal
+    ClasspathResourceSource [classpathResourceName = 'features/cart.feature', filePosition = FilePosition [line = 35, column = 3]]
+    => io.cucumber.junit.platform.engine.UndefinedStepException: The step 'an empty cart' and 4 other step(s) are undefined.
+You can implement these steps using the snippet(s) below:
+
+@Given("an empty cart")
+public void anEmptyCart() {
+    // Write code here that turns the phrase above into concrete actions
+    throw new io.cucumber.java.PendingException();
+}
+@When("the customer adds {int} {string}")
+public void theCustomerAdds(Integer int1, String string) {
+    // Write code here that turns the phrase above into concrete actions
+    throw new io.cucumber.java.PendingException();
+}
+@Then("the subtotal is {double} dollars")
+public void theSubtotalIsDollars(Double double1) {
+    // Write code here that turns the phrase above into concrete actions
+    throw new io.cucumber.java.PendingException();
+}
+@Then("the cart contains {int} {string}")
+public void theCartContains(Integer int1, String string) {
+    // Write code here that turns the phrase above into concrete actions
+    throw new io.cucumber.java.PendingException();
+}
+
+       io.cucumber.core.runtime.TestCaseResultObserver.assertTestCasePassed(TestCaseResultObserver.java:69)
+       io.cucumber.junit.platform.engine.TestCaseResultObserver.assertTestCasePassed(TestCaseResultObserver.java:22)
+       io.cucumber.junit.platform.engine.CucumberEngineExecutionContext.lambda$runTestCase$4(CucumberEngineExecutionContext.java:116)
+       io.cucumber.core.runtime.CucumberExecutionContext.lambda$runTestCase$5(CucumberExecutionContext.java:136)
+       io.cucumber.core.runtime.RethrowingThrowableCollector.executeAndThrow(RethrowingThrowableCollector.java:23)
+       io.cucumber.core.runtime.CucumberExecutionContext.runTestCase(CucumberExecutionContext.java:136)
+       io.cucumber.junit.platform.engine.CucumberEngineExecutionContext.runTestCase(CucumberEngineExecutionContext.java:111)
+       io.cucumber.junit.platform.engine.NodeDescriptor$PickleDescriptor.execute(NodeDescriptor.java:168)
+       io.cucumber.junit.platform.engine.NodeDescriptor$PickleDescriptor.execute(NodeDescriptor.java:90)
+       java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+       [...]
+  JUnit Platform Suite:RunCucumberTest:Cucumber:Shopping cart:Charge shipping below 50 dollars
+    ClasspathResourceSource [classpathResourceName = 'features/cart.feature', filePosition = FilePosition [line = 43, column = 3]]
+    => io.cucumber.junit.platform.engine.UndefinedStepException: The step 'an empty cart' and 3 other step(s) are undefined.
+You can implement these steps using the snippet(s) below:
+
+@Given("an empty cart")
+public void anEmptyCart() {
+    // Write code here that turns the phrase above into concrete actions
+    throw new io.cucumber.java.PendingException();
+}
+@When("the customer adds {int} {string}")
+public void theCustomerAdds(Integer int1, String string) {
+    // Write code here that turns the phrase above into concrete actions
+    throw new io.cucumber.java.PendingException();
+}
+@Then("the shipping is ${double}")
+public void theShippingIs$(Double double1) {
+    // Write code here that turns the phrase above into concrete actions
+    throw new io.cucumber.java.PendingException();
+}
+@Then("the total is ${double}")
+public void theTotalIs$(Double double1) {
+    // Write code here that turns the phrase above into concrete actions
+    throw new io.cucumber.java.PendingException();
+}
+
+       io.cucumber.core.runtime.TestCaseResultObserver.assertTestCasePassed(TestCaseResultObserver.java:69)
+       io.cucumber.junit.platform.engine.TestCaseResultObserver.assertTestCasePassed(TestCaseResultObserver.java:22)
+       io.cucumber.junit.platform.engine.CucumberEngineExecutionContext.lambda$runTestCase$4(CucumberEngineExecutionContext.java:116)
+       io.cucumber.core.runtime.CucumberExecutionContext.lambda$runTestCase$5(CucumberExecutionContext.java:136)
+       io.cucumber.core.runtime.RethrowingThrowableCollector.executeAndThrow(RethrowingThrowableCollector.java:23)
+       io.cucumber.core.runtime.CucumberExecutionContext.runTestCase(CucumberExecutionContext.java:136)
+       io.cucumber.junit.platform.engine.CucumberEngineExecutionContext.runTestCase(CucumberEngineExecutionContext.java:111)
+       io.cucumber.junit.platform.engine.NodeDescriptor$PickleDescriptor.execute(NodeDescriptor.java:168)
+       io.cucumber.junit.platform.engine.NodeDescriptor$PickleDescriptor.execute(NodeDescriptor.java:90)
+       java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+       [...]
+  JUnit Platform Suite:RunCucumberTest:Cucumber:Shopping cart:Free shipping from 50 dollars
+    ClasspathResourceSource [classpathResourceName = 'features/cart.feature', filePosition = FilePosition [line = 50, column = 3]]
+    => io.cucumber.junit.platform.engine.UndefinedStepException: The step 'an empty cart' and 3 other step(s) are undefined.
+You can implement these steps using the snippet(s) below:
+
+@Given("an empty cart")
+public void anEmptyCart() {
+    // Write code here that turns the phrase above into concrete actions
+    throw new io.cucumber.java.PendingException();
+}
+@When("the customer adds {int} {string}")
+public void theCustomerAdds(Integer int1, String string) {
+    // Write code here that turns the phrase above into concrete actions
+    throw new io.cucumber.java.PendingException();
+}
+@Then("the shipping is ${double}")
+public void theShippingIs$(Double double1) {
+    // Write code here that turns the phrase above into concrete actions
+    throw new io.cucumber.java.PendingException();
+}
+@Then("the total is ${double}")
+public void theTotalIs$(Double double1) {
+    // Write code here that turns the phrase above into concrete actions
+    throw new io.cucumber.java.PendingException();
+}
+
+       io.cucumber.core.runtime.TestCaseResultObserver.assertTestCasePassed(TestCaseResultObserver.java:69)
+       io.cucumber.junit.platform.engine.TestCaseResultObserver.assertTestCasePassed(TestCaseResultObserver.java:22)
+       io.cucumber.junit.platform.engine.CucumberEngineExecutionContext.lambda$runTestCase$4(CucumberEngineExecutionContext.java:116)
+       io.cucumber.core.runtime.CucumberExecutionContext.lambda$runTestCase$5(CucumberExecutionContext.java:136)
+       io.cucumber.core.runtime.RethrowingThrowableCollector.executeAndThrow(RethrowingThrowableCollector.java:23)
+       io.cucumber.core.runtime.CucumberExecutionContext.runTestCase(CucumberExecutionContext.java:136)
+       io.cucumber.junit.platform.engine.CucumberEngineExecutionContext.runTestCase(CucumberEngineExecutionContext.java:111)
+       io.cucumber.junit.platform.engine.NodeDescriptor$PickleDescriptor.execute(NodeDescriptor.java:168)
+       io.cucumber.junit.platform.engine.NodeDescriptor$PickleDescriptor.execute(NodeDescriptor.java:90)
+       java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+       [...]
+
+Test run finished after 1227 ms
+[         7 containers found      ]
+[         0 containers skipped    ]
+[         7 containers started    ]
+[         0 containers aborted    ]
+[         7 containers successful ]
+[         0 containers failed     ]
+[         7 tests found           ]
+[         0 tests skipped         ]
+[         7 tests started         ]
+[         0 tests aborted         ]
+[         0 tests successful      ]
+[         7 tests failed          ]
+

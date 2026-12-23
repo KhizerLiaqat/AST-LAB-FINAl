@@ -1,0 +1,3 @@
+Part_A_Cucumber/target/
+Part_B_Cypress/node_modules/
+Part_B_Cypress/cypress/videos/

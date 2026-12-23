@@ -1,0 +1,36 @@
+name: Cypress Part B
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  e2e:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: Install dependencies and run tests
+        shell: bash
+        run: |
+          set -o pipefail
+          if [ -d Part_B_Cypress ]; then cd Part_B_Cypress; fi
+          mkdir -p evidence
+          npm ci
+          npm test 2>&1 | tee evidence/cypress-run.txt
+      - name: Upload actual test evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: cypress-results
+          path: |
+            evidence/cypress-run.txt
+            cypress/screenshots/
+            Part_B_Cypress/evidence/cypress-run.txt
+            Part_B_Cypress/cypress/screenshots/
+          if-no-files-found: warn

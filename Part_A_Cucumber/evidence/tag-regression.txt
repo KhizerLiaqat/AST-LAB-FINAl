@@ -1,0 +1,192 @@
+
+Thanks for using JUnit! Support its development at https://junit.org/sponsoring
+
+
+@regression
+Scenario: Remove an item                   # features/cart.feature:21
+  Given an empty cart                      # shop.CartSteps.anEmptyCart()
+  When the customer adds 1 "Backpack"      # shop.CartSteps.addItem(int,java.lang.String)
+  And the customer adds 2 "Pen"            # shop.CartSteps.addItem(int,java.lang.String)
+  And the customer removes "Backpack"      # shop.CartSteps.removeItem(java.lang.String)
+  Then the cart contains 2 "Pen"           # shop.CartAssertions.contains(int,java.lang.String)
+  But the cart does not contain "Backpack" # shop.CartAssertions.doesNotContain(java.lang.String)
+  And the subtotal is 4.00 dollars         # shop.CartAssertions.subtotal(double)
+
+@regression
+Scenario: Calculate mixed item subtotal # features/cart.feature:34
+  Given an empty cart                   # shop.CartSteps.anEmptyCart()
+  When the customer adds 1 "Backpack"   # shop.CartSteps.addItem(int,java.lang.String)
+  And the customer adds 2 "Notebook"    # shop.CartSteps.addItem(int,java.lang.String)
+  Then the subtotal is 50.00 dollars    # shop.CartAssertions.subtotal(double)
+  And the cart contains 2 "Notebook"    # shop.CartAssertions.contains(int,java.lang.String)
+
+@regression
+Scenario: Charge shipping below 50 dollars # features/cart.feature:41
+  Given an empty cart                      # shop.CartSteps.anEmptyCart()
+  When the customer adds 1 "Backpack"      # shop.CartSteps.addItem(int,java.lang.String)
+  Then the shipping is $5.00               # shop.CartAssertions.shipping(java.math.BigDecimal)
+  And the total is $45.00                  # shop.CartAssertions.total(java.math.BigDecimal)
+
+@negative @regression
+Scenario: Reject zero quantity                    # features/cart.feature:53
+  Given an empty cart                             # shop.CartSteps.anEmptyCart()
+  When the customer adds 0 "Pen"                  # shop.CartSteps.addItem(int,java.lang.String)
+  Then the error is "Quantity must be at least 1" # shop.CartAssertions.checkError(java.lang.String)
+  And the cart does not contain "Pen"             # shop.CartAssertions.doesNotContain(java.lang.String)
+
+@negative @regression
+Scenario: Reject the eleventh unit              # features/cart.feature:59
+  Given an empty cart                           # shop.CartSteps.anEmptyCart()
+  When the customer adds 10 "Pen"               # shop.CartSteps.addItem(int,java.lang.String)
+  And the customer adds 1 "Pen"                 # shop.CartSteps.addItem(int,java.lang.String)
+  Then the error is "Maximum 10 units per item" # shop.CartAssertions.checkError(java.lang.String)
+  And the cart contains 10 "Pen"                # shop.CartAssertions.contains(int,java.lang.String)
+
+@negative @regression
+Scenario: Removed item is absent            # features/cart.feature:66
+  Given an empty cart                       # shop.CartSteps.anEmptyCart()
+  When the customer adds 1 "Notebook"       # shop.CartSteps.addItem(int,java.lang.String)
+  And the customer removes "Notebook"       # shop.CartSteps.removeItem(java.lang.String)
+  Then the cart does not contain "Notebook" # shop.CartAssertions.doesNotContain(java.lang.String)
+  And the total is $0.00                    # shop.CartAssertions.total(java.math.BigDecimal)
+
+@regression
+Scenario Outline: Calculate the cost for different discount and shipping conditions # features/pricing.feature:23
+  Given an empty cart                                                               # shop.CartSteps.anEmptyCart()
+  When the customer adds these items                                                # shop.CartSteps.addItems(io.cucumber.datatable.DataTable)
+    | item     | quantity |
+    | Pen      | 1        |
+    | Notebook | 1        |
+    | Pen      | 1        |
+  And the customer chooses discount option "SAVE10"                                 # shop.CartSteps.chooseDiscount(java.lang.String)
+  Then the discount outcome is "No error"                                           # shop.CartAssertions.discountOutcome(java.lang.String)
+  And the subtotal is 9.00 dollars                                                  # shop.CartAssertions.subtotal(double)
+  And the discounted subtotal is $8.10                                              # shop.CartAssertions.discountedSubtotal(java.math.BigDecimal)
+  And the shipping is $5.00                                                         # shop.CartAssertions.shipping(java.math.BigDecimal)
+  And the total is $13.10                                                           # shop.CartAssertions.total(java.math.BigDecimal)
+
+@regression
+Scenario Outline: Calculate the cost for different discount and shipping conditions # features/pricing.feature:24
+  Given an empty cart                                                               # shop.CartSteps.anEmptyCart()
+  When the customer adds these items                                                # shop.CartSteps.addItems(io.cucumber.datatable.DataTable)
+    | item     | quantity |
+    | Pen      | 2        |
+    | Notebook | 5        |
+    | Notebook | 5        |
+  And the customer chooses discount option "SAVE10"                                 # shop.CartSteps.chooseDiscount(java.lang.String)
+  Then the discount outcome is "No error"                                           # shop.CartAssertions.discountOutcome(java.lang.String)
+  And the subtotal is 54.00 dollars                                                 # shop.CartAssertions.subtotal(double)
+  And the discounted subtotal is $48.60                                             # shop.CartAssertions.discountedSubtotal(java.math.BigDecimal)
+  And the shipping is $5.00                                                         # shop.CartAssertions.shipping(java.math.BigDecimal)
+  And the total is $53.60                                                           # shop.CartAssertions.total(java.math.BigDecimal)
+
+@regression
+Scenario Outline: Calculate the cost for different discount and shipping conditions # features/pricing.feature:25
+  Given an empty cart                                                               # shop.CartSteps.anEmptyCart()
+  When the customer adds these items                                                # shop.CartSteps.addItems(io.cucumber.datatable.DataTable)
+    | item     | quantity |
+    | Pen      | 3        |
+    | Notebook | 5        |
+    | Notebook | 5        |
+  And the customer chooses discount option "SAVE10"                                 # shop.CartSteps.chooseDiscount(java.lang.String)
+  Then the discount outcome is "No error"                                           # shop.CartAssertions.discountOutcome(java.lang.String)
+  And the subtotal is 56.00 dollars                                                 # shop.CartAssertions.subtotal(double)
+  And the discounted subtotal is $50.40                                             # shop.CartAssertions.discountedSubtotal(java.math.BigDecimal)
+  And the shipping is $0.00                                                         # shop.CartAssertions.shipping(java.math.BigDecimal)
+  And the total is $50.40                                                           # shop.CartAssertions.total(java.math.BigDecimal)
+
+@regression
+Scenario Outline: Calculate the cost for different discount and shipping conditions # features/pricing.feature:26
+  Given an empty cart                                                               # shop.CartSteps.anEmptyCart()
+  When the customer adds these items                                                # shop.CartSteps.addItems(io.cucumber.datatable.DataTable)
+    | item       | quantity |
+    | Headphones | 1        |
+    | Notebook   | 6        |
+    | Pen        | 5        |
+  And the customer chooses discount option "SAVE20"                                 # shop.CartSteps.chooseDiscount(java.lang.String)
+  Then the discount outcome is "No error"                                           # shop.CartAssertions.discountOutcome(java.lang.String)
+  And the subtotal is 100.00 dollars                                                # shop.CartAssertions.subtotal(double)
+  And the discounted subtotal is $80.00                                             # shop.CartAssertions.discountedSubtotal(java.math.BigDecimal)
+  And the shipping is $0.00                                                         # shop.CartAssertions.shipping(java.math.BigDecimal)
+  And the total is $80.00                                                           # shop.CartAssertions.total(java.math.BigDecimal)
+
+@regression
+Scenario Outline: Calculate the cost for different discount and shipping conditions # features/pricing.feature:27
+  Given an empty cart                                                               # shop.CartSteps.anEmptyCart()
+  When the customer adds these items                                                # shop.CartSteps.addItems(io.cucumber.datatable.DataTable)
+    | item     | quantity |
+    | Backpack | 1        |
+    | Notebook | 1        |
+    | Pen      | 2        |
+  And the customer chooses discount option "NONE"                                   # shop.CartSteps.chooseDiscount(java.lang.String)
+  Then the discount outcome is "No error"                                           # shop.CartAssertions.discountOutcome(java.lang.String)
+  And the subtotal is 49.00 dollars                                                 # shop.CartAssertions.subtotal(double)
+  And the discounted subtotal is $49.00                                             # shop.CartAssertions.discountedSubtotal(java.math.BigDecimal)
+  And the shipping is $5.00                                                         # shop.CartAssertions.shipping(java.math.BigDecimal)
+  And the total is $54.00                                                           # shop.CartAssertions.total(java.math.BigDecimal)
+
+@regression
+Scenario Outline: Calculate the cost for different discount and shipping conditions # features/pricing.feature:28
+  Given an empty cart                                                               # shop.CartSteps.anEmptyCart()
+  When the customer adds these items                                                # shop.CartSteps.addItems(io.cucumber.datatable.DataTable)
+    | item     | quantity |
+    | Backpack | 1        |
+    | Notebook | 1        |
+    | Notebook | 1        |
+  And the customer chooses discount option "NONE"                                   # shop.CartSteps.chooseDiscount(java.lang.String)
+  Then the discount outcome is "No error"                                           # shop.CartAssertions.discountOutcome(java.lang.String)
+  And the subtotal is 50.00 dollars                                                 # shop.CartAssertions.subtotal(double)
+  And the discounted subtotal is $50.00                                             # shop.CartAssertions.discountedSubtotal(java.math.BigDecimal)
+  And the shipping is $0.00                                                         # shop.CartAssertions.shipping(java.math.BigDecimal)
+  And the total is $50.00                                                           # shop.CartAssertions.total(java.math.BigDecimal)
+
+@regression @negative
+Scenario Outline: Calculate the cost for different discount and shipping conditions # features/pricing.feature:33
+  Given an empty cart                                                               # shop.CartSteps.anEmptyCart()
+  When the customer adds these items                                                # shop.CartSteps.addItems(io.cucumber.datatable.DataTable)
+    | item       | quantity |
+    | Headphones | 1        |
+    | Notebook   | 7        |
+    | Pen        | 2        |
+  And the customer chooses discount option "SAVE20"                                 # shop.CartSteps.chooseDiscount(java.lang.String)
+  Then the discount outcome is "SAVE20 requires subtotal of at least $100"          # shop.CartAssertions.discountOutcome(java.lang.String)
+  And the subtotal is 99.00 dollars                                                 # shop.CartAssertions.subtotal(double)
+  And the discounted subtotal is $99.00                                             # shop.CartAssertions.discountedSubtotal(java.math.BigDecimal)
+  And the shipping is $0.00                                                         # shop.CartAssertions.shipping(java.math.BigDecimal)
+  And the total is $99.00                                                           # shop.CartAssertions.total(java.math.BigDecimal)
+
+@regression @negative
+Scenario Outline: Calculate the cost for different discount and shipping conditions # features/pricing.feature:34
+  Given an empty cart                                                               # shop.CartSteps.anEmptyCart()
+  When the customer adds these items                                                # shop.CartSteps.addItems(io.cucumber.datatable.DataTable)
+    | item     | quantity |
+    | Backpack | 1        |
+    | Notebook | 1        |
+    | Pen      | 2        |
+  And the customer chooses discount option "BAD"                                    # shop.CartSteps.chooseDiscount(java.lang.String)
+  Then the discount outcome is "Invalid code"                                       # shop.CartAssertions.discountOutcome(java.lang.String)
+  And the subtotal is 49.00 dollars                                                 # shop.CartAssertions.subtotal(double)
+  And the discounted subtotal is $49.00                                             # shop.CartAssertions.discountedSubtotal(java.math.BigDecimal)
+  And the shipping is $5.00                                                         # shop.CartAssertions.shipping(java.math.BigDecimal)
+  And the total is $54.00                                                           # shop.CartAssertions.total(java.math.BigDecimal)
+
+14 Scenarios (14 passed)
+94 Steps (94 passed)
+0m0.476s
+
+
+
+Test run finished after 808 ms
+[        11 containers found      ]
+[         0 containers skipped    ]
+[        11 containers started    ]
+[         0 containers aborted    ]
+[        11 containers successful ]
+[         0 containers failed     ]
+[        18 tests found           ]
+[         4 tests skipped         ]
+[        14 tests started         ]
+[         0 tests aborted         ]
+[        14 tests successful      ]
+[         0 tests failed          ]
+

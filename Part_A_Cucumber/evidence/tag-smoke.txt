@@ -1,0 +1,51 @@
+
+Thanks for using JUnit! Support its development at https://junit.org/sponsoring
+
+
+@smoke
+Scenario: Add one item             # features/cart.feature:8
+  Given an empty cart              # shop.CartSteps.anEmptyCart()
+  When the customer adds 1 "Pen"   # shop.CartSteps.addItem(int,java.lang.String)
+  Then the cart contains 1 "Pen"   # shop.CartAssertions.contains(int,java.lang.String)
+  And the subtotal is 2.00 dollars # shop.CartAssertions.subtotal(double)
+
+@smoke
+Scenario: Add the same item twice     # features/cart.feature:14
+  Given an empty cart                 # shop.CartSteps.anEmptyCart()
+  When the customer adds 2 "Notebook" # shop.CartSteps.addItem(int,java.lang.String)
+  And the customer adds 3 "Notebook"  # shop.CartSteps.addItem(int,java.lang.String)
+  Then the cart contains 5 "Notebook" # shop.CartAssertions.contains(int,java.lang.String)
+  And the subtotal is 25.00 dollars   # shop.CartAssertions.subtotal(double)
+
+@smoke
+Scenario: Empty cart total # features/cart.feature:30
+  Given an empty cart      # shop.CartSteps.anEmptyCart()
+  Then the total is $0.00  # shop.CartAssertions.total(java.math.BigDecimal)
+
+@smoke
+Scenario: Free shipping from 50 dollars # features/cart.feature:47
+  Given an empty cart                   # shop.CartSteps.anEmptyCart()
+  When the customer adds 1 "Headphones" # shop.CartSteps.addItem(int,java.lang.String)
+  Then the shipping is $0.00            # shop.CartAssertions.shipping(java.math.BigDecimal)
+  And the total is $60.00               # shop.CartAssertions.total(java.math.BigDecimal)
+
+4 Scenarios (4 passed)
+15 Steps (15 passed)
+0m0.309s
+
+
+
+Test run finished after 454 ms
+[        11 containers found      ]
+[         0 containers skipped    ]
+[        11 containers started    ]
+[         0 containers aborted    ]
+[        11 containers successful ]
+[         0 containers failed     ]
+[        18 tests found           ]
+[        14 tests skipped         ]
+[         4 tests started         ]
+[         0 tests aborted         ]
+[         4 tests successful      ]
+[         0 tests failed          ]
+

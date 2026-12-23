@@ -1,0 +1,38 @@
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+Installing Cypress (version: 13.17.0)
+
+[STARTED] Task without title.
+[FAILED] The Cypress App could not be downloaded.
+[FAILED] 
+[FAILED] Does your workplace require a proxy to be used to access the Internet? If so, you must configure the HTTP_PROXY environment variable before downloading Cypress. Read more: https://on.cypress.io/proxy-configuration
+[FAILED] 
+[FAILED] Otherwise, please check network connectivity and try again:
+[FAILED] 
+[FAILED] ----------
+[FAILED] 
+[FAILED] URL: https://download.cypress.io/desktop/13.17.0?platform=linux&arch=x64
+[FAILED] Error: Failed downloading the Cypress binary.
+[FAILED] Response code: 403
+[FAILED] Response message: Forbidden
+[FAILED] 
+[FAILED] ----------
+[FAILED] 
+[FAILED] Platform: linux-x64 (Debian - 13.7)
+[FAILED] Cypress Version: 13.17.0
+The Cypress App could not be downloaded.
+
+Does your workplace require a proxy to be used to access the Internet? If so, you must configure the HTTP_PROXY environment variable before downloading Cypress. Read more: https://on.cypress.io/proxy-configuration
+
+Otherwise, please check network connectivity and try again:
+
+----------
+
+URL: https://download.cypress.io/desktop/13.17.0?platform=linux&arch=x64
+Error: Failed downloading the Cypress binary.
+Response code: 403
+Response message: Forbidden
+
+----------
+
+Platform: linux-x64 (Debian - 13.7)
+Cypress Version: 13.17.0
